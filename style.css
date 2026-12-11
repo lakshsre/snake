@@ -1,0 +1,93 @@
+:root {
+  --night: #0e2238;
+  --night-2: #1a3554;
+  --night-3: #24466b;
+  --maize: #ffcb05;
+  --text: #e7edf3;
+  --muted: #a9b8c7;
+  --lcd: #c7f0d8;
+  --ink: #43523d;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  background: radial-gradient(ellipse at 50% -10%, #1a3554 0%, var(--night) 60%) fixed, var(--night);
+  color: var(--text); font: 16px/1.5 var(--font);
+  -webkit-tap-highlight-color: transparent;
+}
+.app { max-width: 720px; margin: 0 auto; padding: max(16px, env(safe-area-inset-top)) 16px 24px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.top { text-align: center; }
+h1 { margin: 8px 0 0; font-size: clamp(1.6rem, 4vw, 2.2rem); letter-spacing: -0.02em; }
+.by { margin: 0; color: var(--muted); font-size: 0.875rem; }
+.by a { color: var(--maize); }
+.embed .top, .embed .help { display: none; }
+.embed .app { padding-top: 12px; }
+
+/* The phone: a dark face, a screen in a bezel, and a keypad */
+.phone {
+  width: min(460px, 100%);
+  padding: 18px 18px 22px;
+  border-radius: 34px 34px 46px 46px;
+  background: linear-gradient(160deg, #314055 0%, #1d2735 55%, #171f2b 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -2px 0 rgba(0, 0, 0, 0.4), 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+.speaker { width: 64px; height: 6px; margin: 0 auto 14px; border-radius: 6px; background: repeating-linear-gradient(90deg, #0c1118 0 6px, transparent 6px 9px); opacity: 0.8; }
+.bezel { padding: 10px; border-radius: 14px; background: #0b1016; box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.8); }
+.lcd { display: block; width: 100%; aspect-ratio: 96 / 60; border-radius: 4px; image-rendering: pixelated; touch-action: none; user-select: none; -webkit-user-select: none; background: var(--lcd); }
+.embed .phone { width: min(460px, 100%, calc((100svh - 230px) * 1.12)); }
+
+.keypad {
+  display: grid; justify-content: center; gap: 10px 14px; margin-top: 18px;
+  grid-template-columns: repeat(3, 78px);
+  grid-template-areas: ". up ." "left ok right" ". down .";
+}
+.key {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0;
+  height: 50px; border: 0; border-radius: 22px 22px 26px 26px; cursor: pointer;
+  background: linear-gradient(180deg, #4b596c, #364254); color: #eef3f8;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 3px 0 #141a23, 0 6px 12px rgba(0, 0, 0, 0.35);
+  font: inherit; touch-action: manipulation; user-select: none; -webkit-user-select: none;
+}
+.key .num { font-weight: 700; font-size: 1.15rem; line-height: 1; }
+.key .sub { font-size: 0.625rem; line-height: 1.2; color: #b9c6d4; letter-spacing: 0.02em; }
+.key-ok { background: linear-gradient(180deg, #ffd83d, #e6b400); color: #1b1300; }
+.key-ok .sub { color: #4a3a00; }
+.key.is-down { transform: translateY(2px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 1px 0 #141a23, 0 2px 6px rgba(0, 0, 0, 0.35); }
+button:focus-visible, canvas:focus-visible { outline: 3px solid var(--maize); outline-offset: 3px; }
+
+.settings { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 14px; }
+.setting, .walls { display: inline-flex; align-items: center; gap: 10px; padding: 6px 8px 6px 14px; border-radius: 999px; background: var(--night-2); border: 1px solid var(--night-3); }
+.set-label { color: var(--muted); font-size: 0.875rem; }
+.stepper { display: inline-flex; align-items: center; gap: 4px; }
+.stepper button { width: 32px; height: 32px; border-radius: 50%; border: 0; background: var(--night-3); color: var(--text); font: 600 1.1rem var(--font); cursor: pointer; }
+.stepper button:disabled { opacity: 0.4; cursor: default; }
+.lv { min-width: 1.4em; text-align: center; font-weight: 700; color: var(--maize); }
+.walls { color: var(--text); font: inherit; cursor: pointer; padding-right: 14px; }
+.walls-state { font-weight: 700; color: var(--maize); }
+@media (hover: hover) {
+  .key:hover { filter: brightness(1.08); }
+  .stepper button:hover:not(:disabled), .walls:hover { border-color: var(--maize); }
+}
+
+.status { margin: 0; min-height: 1.5em; font-weight: 600; text-align: center; }
+.help { margin: 0; max-width: 36em; color: var(--muted); font-size: 0.875rem; text-align: center; }
+
+@media (max-width: 400px) {
+  .keypad { grid-template-columns: repeat(3, 70px); gap: 8px 12px; }
+  .key { height: 46px; }
+}
+
+/* Phones on their side: the keypad sits beside the screen, which takes the height it can */
+@media (orientation: landscape) and (max-height: 520px) {
+  .app { flex-direction: row; flex-wrap: wrap; justify-content: center; align-content: center; gap: 10px 16px; min-height: 100svh; padding-top: 8px; padding-bottom: 8px; }
+  .top, .help { display: none; }
+  .status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .phone, .embed .phone { width: auto; display: grid; grid-template-columns: auto auto; align-items: center; gap: 18px; padding: 12px 18px 12px 12px; border-radius: 30px; }
+  .speaker { display: none; }
+  .bezel { width: min(62vw, calc((100svh - 110px) * 1.6 + 20px)); padding: 8px; }
+  .keypad { margin-top: 0; grid-template-columns: repeat(3, 54px); gap: 8px 10px; }
+  .key { height: 42px; }
+  .settings { flex-direction: row; }
+  .setting, .walls { padding-top: 3px; padding-bottom: 3px; }
+}

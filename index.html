@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Snake</title>
+  <meta name="description" content="The classic phone game Snake, rebuilt on HTML canvas with a pixel screen and keypad.">
+  <meta name="theme-color" content="#0e2238">
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <h1>Snake</h1>
+      <p class="by">by <a href="https://lakshsre.github.io/">Lakshmikanth Sreepathy</a></p>
+    </header>
+
+    <div class="phone">
+      <div class="speaker" aria-hidden="true"></div>
+      <div class="bezel">
+        <canvas class="lcd" tabindex="0" aria-describedby="status help"></canvas>
+      </div>
+      <div class="keypad" aria-label="Keypad">
+        <button type="button" class="key" data-key="up" style="grid-area: up" aria-label="Up (2)"><span class="num">2</span><span class="sub" aria-hidden="true">▲</span></button>
+        <button type="button" class="key" data-key="left" style="grid-area: left" aria-label="Left (4)"><span class="num">4</span><span class="sub" aria-hidden="true">◀</span></button>
+        <button type="button" class="key key-ok" data-key="ok" style="grid-area: ok" aria-label="Start or pause (5)"><span class="num">5</span><span class="sub" aria-hidden="true">start</span></button>
+        <button type="button" class="key" data-key="right" style="grid-area: right" aria-label="Right (6)"><span class="num">6</span><span class="sub" aria-hidden="true">▶</span></button>
+        <button type="button" class="key" data-key="down" style="grid-area: down" aria-label="Down (8)"><span class="num">8</span><span class="sub" aria-hidden="true">▼</span></button>
+      </div>
+    </div>
+
+    <div class="settings">
+      <div class="setting">
+        <span class="set-label" id="level-label">Level</span>
+        <div class="stepper" role="group" aria-labelledby="level-label">
+          <button type="button" class="lv-down" aria-label="Slower">−</button>
+          <output class="lv" aria-live="polite">5</output>
+          <button type="button" class="lv-up" aria-label="Faster">+</button>
+        </div>
+      </div>
+      <button type="button" class="walls" aria-pressed="true"><span class="set-label">Walls</span> <span class="walls-state">On</span></button>
+    </div>
+
+    <p class="status" id="status" aria-live="polite">Press 5, Enter or tap the screen to start.</p>
+    <p class="help" id="help">Steer with the arrow keys, WASD or the keypad, or swipe on the screen. 5, Enter or Space pauses. Eat to grow; every fifth meal a critter appears for a short time and is worth more the quicker you catch it.</p>
+  </main>
+  <script src="js/core.js?v=1"></script>
+  <script src="js/game.js?v=1"></script>
+</body>
+</html>
